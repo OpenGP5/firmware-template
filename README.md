@@ -44,6 +44,8 @@ release.
 
 ## Controls
 
+<p align="center"><img src="docs/screen.webp" alt="The template's screen on the pedal: DRIVE +20 dB highlighted, then TONE, LEVEL and PRESET" width="400"></p>
+
 | Control | Does |
 |---|---|
 | **Turn PARA** | Pick a row: DRIVE, TONE, LEVEL, PRESET |
