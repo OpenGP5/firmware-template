@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 O=${OPENGP5:-opengp5}
 [ -f "$O/tools/simulate.py" ] || { echo "OpenGP5 missing: run  git submodule update --init"; exit 1; }
-python3 "$O/tools/simulate.py" . --script test/controls.txt --check --out build/sim/out.wav --shots build/sim
+python3 "$O/tools/simulate.py" . --script test/controls.txt --seconds 6 --check --out build/sim/out.wav --shots build/sim
 python3 - <<'PY'
 import wave, sys
 with wave.open("build/sim/out.wav") as w: b = w.readframes(w.getnframes())

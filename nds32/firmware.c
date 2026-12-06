@@ -4,7 +4,8 @@
  *   turn PARA      pick a row: DRIVE, TONE, LEVEL, PRESET
  *   click PARA     adjust the row picked (turn to change, click again when done); on PRESET, turning loads presets
  *   hold PARA      save the sound into the preset shown
- *   foot switch    the effect on / off (LEDs mint / dim red)
+ *   foot switch    tap: the effect on / off (LEDs mint / dim red)
+ *                  hold (0.8 s): the tuner (the platform's, 1.1); a press of either control closes it
  *   volume knob    output level */
 #include "gp5_firmware.h"
 #include "gp5_params.h"
@@ -21,7 +22,20 @@ static void show_on(void)
 }
 
 void fw_init(void) { show_on(); gp5_log("%s ready", fw_name()); }
-void fw_foot_down(void) { gp5_param_set(GP5_P_ON, !gp5_param(GP5_P_ON)); show_on(); }
+/* The foot switch: a tap acts when it is let go, so that holding it can open the tuner instead */
+#define TUNER_HOLD_MS 800u
+static uint32_t foot_t0;
+static uint8_t foot_down, foot_tuner;
+void fw_foot_down(void) { foot_down = 1; foot_tuner = 0; foot_t0 = gp5_ms(); }
+void fw_tick(void)
+{
+    if (foot_down && !foot_tuner && gp5_ms() - foot_t0 >= TUNER_HOLD_MS) foot_tuner = (uint8_t)gp5_tuner_show();
+}
+void fw_foot_up(void)
+{
+    if (foot_down && !foot_tuner) { gp5_param_set(GP5_P_ON, !gp5_param(GP5_P_ON)); show_on(); }
+    foot_down = 0;
+}
 void fw_param_changed(unsigned id) { if (id == GP5_P_ON) show_on(); }        /* from a computer */
 void fw_para_turn(int d) { gp5_ui_page_turn(&page, d); }
 void fw_para_click(void) { gp5_ui_page_click(&page); }

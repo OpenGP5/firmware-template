@@ -9,3 +9,8 @@
 1.8  foot
 2.0  set Tone 1500         # as a computer sets it
 2.5  shot darker
+3.0  foot down             # hold: the tuner
+4.0  foot up
+4.5  shot tuner
+4.7  foot                  # closes it
+5.2  shot back
